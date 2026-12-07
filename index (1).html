@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSE1005 Python Programming</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5a6676;--line:#dde2e9;--blue:#306998;--blue-d:#1f4a6e;--yellow:#ffd43b;--code:#13202e;--codeink:#e8f0f8;--side:#1f4a6e;--sideink:#e9f1f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161e;--surface:#17212c;--ink:#e6edf4;--muted:#9aa8b8;--line:#2a3746;--blue:#7fb2dd;--side:#0a1219;--code:#0a1219}}
+:root[data-theme="dark"]{--bg:#0f161e;--surface:#17212c;--ink:#e6edf4;--muted:#9aa8b8;--line:#2a3746;--blue:#7fb2dd;--side:#0a1219;--code:#0a1219}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:var(--side);color:var(--sideink);padding:24px 16px;position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+nav h1{font-size:20px;margin:0 8px 2px;font-weight:800;line-height:1.2}
+nav p{margin:0 8px 20px;font-size:13px;opacity:.75}
+nav a{display:block;color:inherit;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:15px;margin-bottom:2px;border-left:4px solid transparent}
+nav a:hover{background:rgba(255,255,255,.08)}
+nav a[aria-current="page"]{background:rgba(255,255,255,.12);border-left-color:var(--yellow);font-weight:600}
+nav small{display:block;opacity:.7;font-size:12px}
+main{padding:36px clamp(18px,4vw,56px) 64px;max-width:960px;width:100%}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;font-weight:800}
+h3{font-size:22px;margin:36px 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.meta li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+ul.topics{margin:0;padding-left:20px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.res a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:12px 14px}
+.res a:hover{border-left-color:var(--yellow)}
+.res b{display:block;color:var(--blue)}
+.res span{font-size:14px;color:var(--muted)}
+ol.q{padding:0;margin:0;list-style:none;counter-reset:q}
+ol.q li{counter-increment:q;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px 12px 52px;margin-bottom:10px;position:relative}
+ol.q li::before{content:counter(q);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:600 13px/26px 'JetBrains Mono',monospace;text-align:center}
+ol.q em{color:var(--muted);font-size:13px;font-style:normal;margin-left:6px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.task label{display:flex;gap:12px;padding:12px 16px;cursor:pointer;align-items:flex-start}
+.task input{margin-top:6px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.task input:checked+div{opacity:.55;text-decoration:line-through}
+.task code,.hint code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--code);color:var(--codeink);padding:1px 6px;border-radius:4px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px;max-width:320px}
+.bar i{display:block;height:100%;background:var(--yellow);width:0;transition:width .3s}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:8px;overflow-x:auto;font:13px/1.55 'JetBrains Mono',monospace;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--surface)}
+td:first-child,th:first-child{text-align:left}
+.note{border-left:4px solid var(--yellow);background:var(--surface);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px;color:var(--muted)}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 14px}.notes h4{font-size:18px;margin:20px 0 6px;color:var(--blue)}.notes p,.notes li{max-width:75ch;margin:6px 0}.notes ul{padding-left:20px;margin:6px 0}.notes table{margin:8px 0}.notes code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg);padding:1px 5px;border-radius:4px}.notes pre code{background:none;padding:0}.yt a{border-left-color:#e03131}
+@media (max-width:820px){
+.app{grid-template-columns:1fr}
+nav{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px;padding:14px}
+nav h1,nav p{width:100%}
+nav a{border-left:0;border-bottom:3px solid transparent;padding:6px 10px}
+nav a[aria-current="page"]{border-bottom-color:var(--yellow)}
+nav small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Course sections">
+<h1>Python Programming</h1>
+<p>CSE1005 · B.Tech CSE · Sem I</p>
+<div id="links"></div>
+</nav>
+<main id="view" tabindex="-1"></main>
+</div>
+<script>
+var R=function(t,u,d){return{t:t,u:u,d:d}};
+var COMMON=[
+R('Python Tutorial','https://docs.python.org/3/tutorial/','Official tutorial from the language authors'),
+R('Python Tutor','https://pythontutor.com/','Step through your code and see variables in memory'),
+R('Real Python','https://realpython.com/','In-depth tutorials and exercises'),
+R('W3Schools Python','https://www.w3schools.com/python/','Short explanations with try-it editor')];
+var M=[
+{id:'m1',n:'Module I',t:'Introduction to Python',h:7,
+topics:['Features and applications of Python','Python installation and execution','Python syntax and indentation','Variables, data types, type conversion','Input/output statements'],
+res:[R('Download Python','https://www.python.org/downloads/','Install the latest Python 3'),R('Think Python, ch. 1–2','https://greenteapress.com/wp/think-python-2e/','Free book: program basics and variables'),R('Python for Everybody','https://www.py4e.com/','Free course with videos and autograder'),R('Python built-in types','https://docs.python.org/3/library/stdtypes.html','Reference for int, float, str, bool')],
+th:[['List five features that make Python popular and give one application area for each.',5],['What is the role of indentation in Python? Compare it with braces in C.',5],['Explain dynamic typing. What are the data types of 5, 5.0, "5", True and None?',5],['Differentiate implicit and explicit type conversion with examples.',5],['Trace the output: <code>x=input(); print(x*2)</code> when the user enters 4. Why is it not 8?',5]],
+pr:['Install Python and run <code>print("Hello, DYPIU")</code> from the terminal and from a .py file.','Read two numbers and print their sum, difference, product, quotient and remainder.','Convert a temperature from Celsius to Fahrenheit using <code>input()</code> and <code>float()</code>.','Read name, age and city, then print a formatted sentence using f-strings.','Print the type and memory id of five variables of different types using <code>type()</code> and <code>id()</code>.']},
+{id:'m2',n:'Module II',t:'Control Structures and Functions',h:7,
+topics:['Conditional statements: if, if-else, nested if','Looping statements: for, while','break, continue, pass','Functions: definition, parameters, return values','Lambda functions'],
+res:[R('Control flow tools','https://docs.python.org/3/tutorial/controlflow.html','if, for, range, break, functions'),R('Python Functions','https://realpython.com/defining-your-own-python-function/','Parameters, defaults, return'),R('HackerRank Python','https://www.hackerrank.com/domains/python','Practice problems with auto-checking'),R('Lambda expressions','https://realpython.com/python-lambda/','When to use and avoid lambda')],
+th:[['Explain if, if-else and nested if with a flowchart for finding the largest of three numbers.',5],['Compare <code>for</code> and <code>while</code> loops. When is each better?',5],['What do break, continue and pass do? Show one example of each.',5],['Differentiate positional, keyword, default and variable-length (*args, **kwargs) parameters.',5],['What is a lambda function? Rewrite <code>def sq(x): return x*x</code> as a lambda and use it with <code>map()</code>.',5]],
+pr:['Check whether a number is positive, negative or zero; then whether it is even or odd.','Print the multiplication table of any number using a for loop.','Check if a number is prime and print all primes up to N.','Write a function <code>factorial(n)</code> and another to print the Fibonacci series.','Sort a list of tuples by the second element using a lambda and <code>sorted()</code>.','Build a number-guessing game with a while loop, break and a limit of 5 attempts.']},
+{id:'m3',n:'Module III',t:'Data Structures in Python',h:7,
+topics:['Strings and string operations','Lists and list methods','Tuples and sets','Dictionaries and dictionary operations','List comprehension','Regular expressions (Regex)'],
+res:[R('Data structures tutorial','https://docs.python.org/3/tutorial/datastructures.html','Lists, tuples, sets, dicts, comprehensions'),R('Python string methods','https://docs.python.org/3/library/stdtypes.html#string-methods','Full list of str methods'),R('Regex HOWTO','https://docs.python.org/3/howto/regex.html','Official guide to the re module'),R('regex101','https://regex101.com/','Test patterns live (choose Python flavour)')],
+th:[['List any six string methods with examples. How are strings immutable?',5],['Differentiate list, tuple, set and dictionary in terms of order, mutability and duplicates.',5],['Explain slicing with <code>a[2:8:2]</code> and <code>a[::-1]</code>.',5],['What is list comprehension? Write one that returns squares of even numbers from 1 to 20.',5],['Explain the regex symbols <code>. ^ $ * + ? [] \\d \\w</code> and the functions <code>match, search, findall, sub</code>.',5]],
+pr:['Check whether a string is a palindrome and count its vowels.','Remove duplicates from a list and find the second largest element.','Perform union, intersection and difference on two sets.','Count the frequency of each word in a paragraph using a dictionary.','Store student records in a dict of dicts and print the topper.','Validate an email address and a 10-digit Indian mobile number with <code>re</code>.']},
+{id:'m4',n:'Module IV',t:'OOP and File Handling',h:7,
+topics:['Classes and objects','Constructors and destructors','Inheritance, polymorphism, encapsulation','File handling: text and CSV files','Exception handling'],
+res:[R('Classes tutorial','https://docs.python.org/3/tutorial/classes.html','Official guide to classes and inheritance'),R('OOP in Python','https://realpython.com/python3-object-oriented-programming/','Worked examples'),R('Reading and writing files','https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files','open(), with, read, write'),R('csv module','https://docs.python.org/3/library/csv.html','Read and write CSV files'),R('Errors and exceptions','https://docs.python.org/3/tutorial/errors.html','try, except, else, finally, raise')],
+th:[['Differentiate class and object. Explain <code>self</code> and <code>__init__</code>.',5],['What is the purpose of <code>__del__</code>? Why is it unreliable in practice?',5],['Explain single, multilevel and multiple inheritance with <code>super()</code>.',5],['Explain polymorphism (method overriding) and encapsulation (private members using <code>__</code>).',5],['Describe file modes r, w, a, r+ and why the <code>with</code> statement is preferred.',5],['Explain try, except, else and finally. How do you raise a custom exception?',5]],
+pr:['Create a <code>BankAccount</code> class with deposit, withdraw and balance; raise an error on insufficient funds.','Create <code>Student</code> and <code>Teacher</code> classes inheriting from <code>Person</code> and override a <code>show()</code> method.','Write a program that reads a text file and counts lines, words and characters.','Read a CSV of student marks, compute each average and write the results to a new CSV.','Write a calculator that handles <code>ZeroDivisionError</code> and <code>ValueError</code> with try/except.','Create a library mini-system using a class and file storage to save and load records.']},
+{id:'m5',n:'Module V',t:'Libraries and Applications',h:8,
+topics:['NumPy basics','Pandas for data analysis','Matplotlib for data visualization','Introduction to automation using Python','Case studies in real-world applications'],
+res:[R('NumPy quickstart','https://numpy.org/doc/stable/user/quickstart.html','Arrays, indexing, broadcasting'),R('10 minutes to pandas','https://pandas.pydata.org/docs/user_guide/10min.html','DataFrames in one sitting'),R('Matplotlib tutorials','https://matplotlib.org/stable/tutorials/index.html','Line, bar, scatter, histogram'),R('Automate the Boring Stuff','https://automatetheboringstuff.com/','Free book on file, web and Excel automation'),R('Kaggle Learn','https://www.kaggle.com/learn','Free Python and pandas micro-courses with datasets')],
+th:[['Compare a Python list and a NumPy array in speed, memory and operations.',5],['Explain a pandas Series and DataFrame. List four ways to select and filter data.',5],['Describe how <code>groupby</code>, <code>fillna</code> and <code>merge</code> are used in data cleaning.',5],['Explain the purpose of line, bar, scatter and histogram plots, and when to use each.',5],['Describe two automation use cases (file organizing, web scraping, email) and the libraries used.',5]],
+pr:['Create a NumPy 3×3 matrix, then find its transpose, sum, mean and matrix product with another matrix.','Load a CSV with pandas; show <code>head()</code>, <code>describe()</code> and missing values; clean the data.','Plot a line chart and a bar chart of monthly marks with titles, labels and legend.','Write a script to sort files in a folder into subfolders by extension using <code>os</code> and <code>shutil</code>.','Capstone mini project: pick a dataset (Kaggle or government open data), analyse and visualize it, and present your findings.']}
+];
+var CO=['Understand and apply core Python programming concepts for problem solving.','Use Python data structures effectively for efficient data manipulation.','Implement modular and object-oriented programs in Python.','Apply Python libraries for file handling, data analysis, and visualization.','Design and develop real-world applications using Python through mini and capstone projects.'];
+var MAP=[['CO1',3,2,1,'-',2,'-','-','-','-','-','-',2,2,1],['CO2',3,3,2,'-',2,'-','-','-','-','-','-',2,3,2],['CO3',2,2,3,'-',2,'-','-','-',1,'-','-',2,3,2],['CO4',2,2,2,2,3,'-','-','-','-',1,'-',2,3,3],['CO5',2,3,3,2,3,1,'-',1,2,2,2,3,3,3]];
+var NOTES={
+m1:`<h4>1. Features and applications</h4><p>Python is a high-level, interpreted, dynamically typed, general-purpose language known for readable syntax. It is cross-platform, supports procedural, object-oriented and functional styles, and has a very large standard library and third-party ecosystem (pip).</p><ul><li><b>Applications:</b> web (Django, Flask), data science and AI/ML (NumPy, pandas, scikit-learn), automation and scripting, desktop tools, games (pygame), IoT and networking.</li><li><b>Versus C:</b> no compile step, no manual memory management, no semicolons or braces, far fewer lines for the same task, but slower at raw execution.</li></ul><h4>2. Installation and execution</h4><p>Download Python 3 from python.org and tick "Add Python to PATH". Check with <code>python --version</code>. You can run code three ways: the interactive shell (REPL, type <code>python</code>), a script (<code>python hello.py</code>), or an editor/IDE such as IDLE, VS Code, PyCharm or Jupyter Notebook.</p><h4>3. Syntax and indentation</h4><ul><li>Blocks are defined by indentation (use 4 spaces consistently), not braces. Wrong indentation raises <code>IndentationError</code>.</li><li>Comments start with <code>#</code>; multi-line text uses triple quotes.</li><li>Names are case-sensitive, may contain letters, digits and underscore, and cannot start with a digit or be a keyword (<code>if</code>, <code>for</code>, <code>class</code>, ...). Check with <code>import keyword; keyword.kwlist</code>.</li></ul><h4>4. Variables and data types</h4><p>A variable is a name bound to an object; no declaration is needed and the type belongs to the value, so <code>x = 5</code> then <code>x = "hi"</code> is legal.</p><table><tr><th>Type</th><th>Example</th><th>Notes</th></tr><tr><td>int</td><td>42, 0b101, 0xFF</td><td>unlimited size</td></tr><tr><td>float</td><td>3.14, 2e-3</td><td>double precision</td></tr><tr><td>complex</td><td>2+3j</td><td>.real, .imag</td></tr><tr><td>str</td><td>"abc"</td><td>immutable text</td></tr><tr><td>bool</td><td>True, False</td><td>subclass of int</td></tr><tr><td>NoneType</td><td>None</td><td>absence of value</td></tr></table><p>Collections (list, tuple, set, dict) are covered in Module III. Use <code>type(x)</code> and <code>id(x)</code> to inspect a value. Operators: arithmetic (<code>+ - * / // % **</code>), comparison, logical (<code>and or not</code>), assignment (<code>+=</code>), identity (<code>is</code>), membership (<code>in</code>), bitwise.</p><h4>5. Type conversion</h4><p><b>Implicit:</b> Python promotes automatically, e.g. <code>5 + 2.0</code> gives <code>7.0</code>. <b>Explicit (casting):</b> <code>int("12")</code>, <code>float(3)</code>, <code>str(10)</code>, <code>bool(0)</code> gives False, <code>int("abc")</code> raises <code>ValueError</code>.</p><h4>6. Input and output</h4><p><code>input()</code> always returns a string, so convert it. <code>print()</code> accepts <code>sep</code> and <code>end</code>; f-strings are the preferred way to format.</p><pre><code>name = input("Name: ")
+age = int(input("Age: "))
+print(f"{name} will be {age + 1} next year")
+print("a", "b", "c", sep="-", end="!\n")   # a-b-c!
+print(f"{3.14159:.2f}")                       # 3.14</code></pre>`,
+m2:`<h4>1. Conditional statements</h4><p>Python evaluates conditions top to bottom and runs the first block that is true. Zero, empty collections, <code>None</code> and <code>False</code> are falsy.</p><pre><code>marks = 72
+if marks >= 90:
+    grade = "A"
+elif marks >= 60:
+    if marks >= 70:      # nested if
+        grade = "B"
+    else:
+        grade = "C"
+else:
+    grade = "F"
+result = "pass" if marks >= 40 else "fail"   # ternary</code></pre><h4>2. Looping statements</h4><ul><li><b>for</b> iterates over any sequence or iterable: <code>for ch in "abc"</code>. <code>range(start, stop, step)</code> excludes <code>stop</code>.</li><li><b>while</b> repeats while a condition holds; make sure something changes inside the loop or it never ends.</li><li>Loops may have an <code>else</code> block that runs only if no <code>break</code> occurred. Use <code>enumerate()</code> for index plus value and <code>zip()</code> to loop over two lists.</li></ul><pre><code>for i in range(1, 6):
+    print(i * i, end=" ")      # 1 4 9 16 25
+n = 5; f = 1
+while n > 1:
+    f *= n; n -= 1             # factorial = 120</code></pre><h4>3. break, continue, pass</h4><ul><li><code>break</code> exits the nearest loop immediately.</li><li><code>continue</code> skips to the next iteration.</li><li><code>pass</code> does nothing; it is a placeholder where a statement is required, e.g. an empty function or class.</li></ul><h4>4. Functions</h4><p>A function groups reusable code, defined with <code>def</code>. It returns <code>None</code> unless <code>return</code> is used, and can return several values as a tuple.</p><pre><code>def power(base, exp=2):          # default parameter
+    return base ** exp
+def stats(*nums, **opts):        # *args tuple, **kwargs dict
+    return min(nums), max(nums)
+power(3)            # 9
+power(exp=3, base=2)   # keyword arguments -> 8
+lo, hi = stats(4, 9, 1)</code></pre><p><b>Scope (LEGB):</b> Python looks up names in Local, Enclosing, Global, then Built-in scope. Use <code>global x</code> to modify a global inside a function. Immutable arguments (int, str, tuple) behave like pass-by-value; mutable ones (list, dict) can be changed by the function. Functions can call themselves (recursion) and need a base case.</p><h4>5. Lambda functions</h4><p>A lambda is a small anonymous function limited to a single expression: <code>lambda args: expression</code>. It is mostly used with <code>map</code>, <code>filter</code> and <code>sorted</code>.</p><pre><code>sq = lambda x: x * x
+list(map(lambda x: x * 2, [1, 2, 3]))        # [2, 4, 6]
+list(filter(lambda x: x % 2 == 0, range(10)))  # [0,2,4,6,8]
+sorted([(1, 'b'), (2, 'a')], key=lambda t: t[1])</code></pre>`,
+m3:`<h4>1. Strings</h4><p>Strings are immutable ordered sequences of characters. They support indexing (<code>s[0]</code>, <code>s[-1]</code>), slicing <code>s[start:stop:step]</code>, concatenation, repetition and membership.</p><pre><code>s = "  Python Programming "
+s.strip().upper()          # 'PYTHON PROGRAMMING'
+s.split()                  # ['Python', 'Programming']
+"-".join(["a", "b"])        # 'a-b'
+s.replace("P", "p"); s.find("on"); s.count("m")
+s[::-1]                    # reversed
+f"{s.strip():>20}"         # alignment</code></pre><p>Other useful methods: <code>lower, title, startswith, endswith, isdigit, isalpha, format</code>.</p><h4>2. Lists</h4><p>Ordered, mutable, allow duplicates and mixed types.</p><pre><code>a = [5, 2, 9]
+a.append(7); a.insert(1, 3); a.extend([1, 1])
+a.remove(9); a.pop(); a.sort(reverse=True)
+len(a); a.index(2); a.count(1); a[1:3]
+b = a.copy()      # b = a would only alias the same list</code></pre><h4>3. Tuples and sets</h4><ul><li><b>Tuple:</b> ordered and immutable, <code>t = (1, 2)</code>. Supports unpacking <code>x, y = t</code>, can be dictionary keys, and is slightly faster than a list. A one-item tuple needs a comma: <code>(5,)</code>.</li><li><b>Set:</b> unordered collection of unique elements. Fast membership tests. Operations: <code>a | b</code> union, <code>a &amp; b</code> intersection, <code>a - b</code> difference, <code>a ^ b</code> symmetric difference; methods <code>add, discard, remove</code>. <code>set(lst)</code> removes duplicates.</li></ul><h4>4. Dictionaries</h4><p>Key-value pairs; keys are unique and immutable, and insertion order is preserved (Python 3.7+).</p><pre><code>d = {"name": "Asha", "age": 18}
+d["city"] = "Pune"                # add/update
+d.get("phone", "NA")              # safe lookup
+for k, v in d.items(): print(k, v)
+d.pop("age"); d.keys(); d.values(); d.update({"a": 1})
+count = {}
+for w in "a b a".split():
+    count[w] = count.get(w, 0) + 1   # word frequency</code></pre><table><tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr><tr><td>Ordered</td><td>yes</td><td>yes</td><td>no</td><td>yes (insertion)</td></tr><tr><td>Mutable</td><td>yes</td><td>no</td><td>yes</td><td>yes</td></tr><tr><td>Duplicates</td><td>yes</td><td>yes</td><td>no</td><td>keys no</td></tr></table><h4>5. List comprehension</h4><p>A compact way to build a list: <code>[expression for item in iterable if condition]</code>. Sets and dicts have similar forms.</p><pre><code>[x * x for x in range(1, 21) if x % 2 == 0]
+{c: ord(c) for c in "abc"}          # dict comprehension
+[(i, j) for i in range(2) for j in range(2)]</code></pre><h4>6. Regular expressions</h4><p>Import <code>re</code>. Always use raw strings (<code>r"..."</code>). Key symbols: <code>.</code> any char, <code>^</code> start, <code>$</code> end, <code>*</code> 0 or more, <code>+</code> 1 or more, <code>?</code> optional, <code>{n,m}</code> repeat, <code>[abc]</code> set, <code>\\d \\w \\s</code> digit/word/space, <code>( )</code> group, <code>|</code> or.</p><pre><code>import re
+re.match(r"\\d{3}", "123abc")        # only at start
+re.search(r"[A-Za-z]+@\\w+\\.com", text)
+re.findall(r"\\d+", "a1b22c333")      # ['1','22','333']
+re.sub(r"\\s+", " ", "a   b")          # 'a b'
+bool(re.fullmatch(r"[6-9]\\d{9}", "9876543210"))  # mobile</code></pre>`,
+m4:`<h4>1. Classes and objects</h4><p>A class is a blueprint; an object is an instance. <code>self</code> refers to the current object. Instance variables belong to each object; class variables are shared.</p><pre><code>class Student:
+    college = "DYPIU"              # class variable
+    def __init__(self, name, marks):   # constructor
+        self.name = name; self.marks = marks
+    def grade(self):
+        return "P" if self.marks >= 40 else "F"
+    def __str__(self):
+        return f"{self.name}: {self.marks}"
+s = Student("Ravi", 78); print(s, s.grade())</code></pre><h4>2. Constructors and destructors</h4><p><code>__init__</code> runs automatically when an object is created and sets initial state. Python has one constructor; use default arguments instead of overloading. <code>__del__</code> is called when the object is about to be garbage collected (reference count reaches zero, e.g. <code>del obj</code>). Do not depend on it for cleanup; use <code>with</code> or <code>try/finally</code>.</p><h4>3. Inheritance, polymorphism, encapsulation</h4><pre><code>class Person:
+    def __init__(self, name): self.name = name
+    def role(self): return "person"
+class Teacher(Person):              # single inheritance
+    def __init__(self, name, dept):
+        super().__init__(name); self.dept = dept
+    def role(self): return "teacher"   # overriding
+for p in (Person("A"), Teacher("B", "CSE")):
+    print(p.role())                    # polymorphism</code></pre><ul><li><b>Types of inheritance:</b> single, multilevel, multiple (<code>class C(A, B)</code>, resolved by MRO), hierarchical, hybrid.</li><li><b>Encapsulation:</b> bundle data with methods and restrict direct access. <code>_x</code> means protected by convention; <code>__x</code> is name-mangled to <code>_Class__x</code> (private). Use getters/setters or <code>@property</code>.</li><li><b>Polymorphism:</b> same method name, different behaviour (overriding, duck typing, operator overloading with <code>__add__</code>).</li></ul><h4>4. File handling (text and CSV)</h4><table><tr><th>Mode</th><th>Meaning</th></tr><tr><td>r</td><td>read (default), error if missing</td></tr><tr><td>w</td><td>write, erases existing content</td></tr><tr><td>a</td><td>append at end</td></tr><tr><td>r+</td><td>read and write</td></tr><tr><td>b</td><td>binary, e.g. rb, wb</td></tr></table><pre><code>with open("data.txt", "w") as f:       # auto-closes
+    f.write("line1\nline2\n")
+with open("data.txt") as f:
+    for line in f: print(line.strip())  # also read(), readline(), readlines()
+import csv
+with open("marks.csv", newline="") as f:
+    for row in csv.DictReader(f): print(row["name"], row["marks"])
+with open("out.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["name", "avg"]); w.writerow(["Ravi", 78])</code></pre><h4>5. Exception handling</h4><p>Exceptions are runtime errors. Common ones: <code>ZeroDivisionError, ValueError, TypeError, IndexError, KeyError, FileNotFoundError</code>.</p><pre><code>try:
+    n = int(input()); print(10 / n)
+except ValueError:
+    print("enter a number")
+except ZeroDivisionError as e:
+    print("cannot divide:", e)
+else:
+    print("no error")         # runs if no exception
+finally:
+    print("always runs")
+class LowBalance(Exception): pass
+raise LowBalance("insufficient funds")</code></pre>`,
+m5:`<h4>1. NumPy basics</h4><p>NumPy provides the fast n-dimensional <code>ndarray</code>. Arrays hold one data type in contiguous memory, so they use less memory and run much faster than lists, with vectorised operations and no loops.</p><pre><code>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+a.shape; a.ndim; a.dtype            # (2, 3) 2 int64
+np.zeros((2, 2)); np.ones(3); np.arange(0, 10, 2); np.linspace(0, 1, 5)
+a * 2; a + a; a.sum(axis=0); a.mean(); a.T
+a[1, 2]; a[:, 1]; a[a > 3]          # indexing, slicing, boolean mask
+a @ a.T                             # matrix product
+np.reshape(np.arange(6), (2, 3))</code></pre><p>Broadcasting lets arrays of different shapes combine, e.g. adding a row vector to every row of a matrix.</p><h4>2. Pandas for data analysis</h4><p>A <b>Series</b> is a labelled 1-D array; a <b>DataFrame</b> is a labelled 2-D table.</p><pre><code>import pandas as pd
+df = pd.read_csv("marks.csv")
+df.head(); df.info(); df.describe(); df.shape
+df["maths"]; df[["name", "maths"]]       # select columns
+df.loc[0, "name"]; df.iloc[0:3]           # label / position based
+df[df["maths"] > 60]                      # filter rows
+df["total"] = df["maths"] + df["phy"]     # new column
+df.isna().sum(); df.fillna(0); df.dropna()   # missing data
+df.groupby("branch")["total"].mean()
+df.sort_values("total", ascending=False)
+pd.merge(df, other, on="id")
+df.to_csv("result.csv", index=False)</code></pre><h4>3. Matplotlib for visualization</h4><pre><code>import matplotlib.pyplot as plt
+x = ["Jan", "Feb", "Mar"]; y = [60, 72, 80]
+plt.plot(x, y, marker="o", label="Marks")   # line
+plt.bar(x, y)                               # bar
+plt.scatter(range(3), y)                    # scatter
+plt.hist(data, bins=10)                     # histogram
+plt.title("Monthly marks"); plt.xlabel("Month"); plt.ylabel("Marks")
+plt.legend(); plt.grid(True); plt.savefig("chart.png"); plt.show()</code></pre><ul><li><b>Line:</b> trends over time. <b>Bar:</b> compare categories. <b>Scatter:</b> relationship between two variables. <b>Histogram:</b> distribution of one variable. <b>Pie:</b> parts of a whole (use sparingly).</li><li>Use <code>plt.subplots()</code> for several charts in one figure. Seaborn builds on Matplotlib for statistical plots.</li></ul><h4>4. Introduction to automation</h4><ul><li><b>Files and folders:</b> <code>os</code>, <code>pathlib</code>, <code>shutil</code> to rename, move, copy and organise files.</li><li><b>Web:</b> <code>requests</code> + <code>BeautifulSoup</code> for scraping; always respect a site's terms and robots.txt.</li><li><b>Email and Excel:</b> <code>smtplib</code>, <code>openpyxl</code>. <b>Scheduling:</b> <code>time.sleep</code>, <code>schedule</code>, cron or Task Scheduler. <b>GUI/browser:</b> <code>pyautogui</code>, <code>selenium</code>.</li></ul><pre><code>from pathlib import Path
+import shutil
+for f in Path(".").iterdir():
+    if f.is_file() and f.suffix:
+        dest = Path(f.suffix[1:]); dest.mkdir(exist_ok=True)
+        shutil.move(str(f), dest / f.name)</code></pre><h4>5. Case studies</h4><ul><li><b>Student result analysis:</b> read marks CSV, compute averages and grades with pandas, plot distributions.</li><li><b>Sales or expense tracker:</b> clean data, group by month or category, chart trends.</li><li><b>Report automation:</b> generate and email weekly Excel summaries.</li><li><b>Web price monitor:</b> scrape a product page and alert on price drops.</li><li><b>Open data analysis:</b> weather, air quality or COVID datasets from Kaggle or data.gov.in.</li></ul>`};
+var YT={
+m1:['Python tutorial for beginners full course','How to install Python and run first program','Python variables and data types explained','Python type casting and input output'],
+m2:['Python if else elif tutorial','Python for loop and while loop','Python break continue pass','Python functions arguments and return','Python lambda map filter tutorial'],
+m3:['Python strings methods and slicing','Python lists and list methods','Python tuples and sets tutorial','Python dictionary tutorial','Python list comprehension explained','Python regular expressions re module tutorial'],
+m4:['Python classes and objects tutorial','Python constructor and destructor','Python inheritance polymorphism encapsulation','Python file handling read write','Python CSV module tutorial','Python exception handling try except'],
+m5:['NumPy tutorial for beginners','Pandas tutorial for beginners','Matplotlib tutorial for beginners','Python automation projects for beginners','Python data analysis project from scratch']};
+var CH=[['freeCodeCamp','https://www.youtube.com/@freecodecamp','Long, complete courses'],['Corey Schafer','https://www.youtube.com/@coreyms','Clear, in-depth Python topics'],['CodeWithHarry','https://www.youtube.com/@CodeWithHarry','Python in Hindi'],['Telusko','https://www.youtube.com/@Telusko','Python basics to OOP'],['NPTEL','https://www.youtube.com/@nptelhrd','University lecture series'],['Programming with Mosh','https://www.youtube.com/@programmingwithmosh','Beginner-friendly crash courses']];
+function yt(id){return '<div class="res yt">'+YT[id].map(function(q){return '<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'" target="_blank" rel="noopener"><b>'+q+'</b><span>Search on YouTube</span></a>'}).join('')+'</div><p class="note">These open YouTube searches so you always get current, working videos. Pick one with good ratings and recent upload date. Or follow a channel:</p><div class="res yt">'+CH.map(function(c){return '<a href="'+c[1]+'" target="_blank" rel="noopener"><b>'+c[0]+'</b><span>'+c[2]+'</span></a>'}).join('')+'</div>'}
+var $=function(s){return document.querySelector(s)};
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}}
+function lnk(r){return '<a href="'+r.u+'" target="_blank" rel="noopener"><b>'+r.t+'</b><span>'+r.d+'</span></a>'}
+function home(){
+var h='<h2>Python Programming</h2><p class="lead">Notes, online resources, theory assignments and practical assignments for CSE1005, organised by module.</p><ul class="meta"><li>Course code CSE1005</li><li>3 credits (L-T-P-C 3-0-0-3)</li><li>36 contact hours + 9 self-study</li><li>AY 2026-27</li></ul>';
+h+='<p class="note">Prerequisites: basic knowledge of computer fundamentals and C programming. School of Computer Science, Engineering &amp; Applications, D Y Patil International University, Akurdi, Pune.</p>';
+h+='<h3>Start with these</h3><div class="res">'+COMMON.map(lnk).join('')+'</div>';
+h+='<h3>Modules</h3><div class="res">'+M.map(function(m){return '<a href="#'+m.id+'"><b>'+m.n+': '+m.t+'</b><span>'+m.h+' hours · '+m.th.length+' theory questions · '+m.pr.length+' practicals</span></a>'}).join('')+'</div>';
+h+='<h3>Course outcomes</h3><div class="card"><ol style="margin:0;padding-left:20px">'+CO.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ol></div>';
+h+='<h3>CO–PO mapping</h3><div class="tw"><table><tr><th>CO</th>'+['PO1','PO2','PO3','PO4','PO5','PO6','PO7','PO8','PO9','PO10','PO11','PO12','PSO1','PSO2'].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+MAP.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div><p class="note">3 = substantial, 2 = moderate, 1 = slight.</p>';
+h+='<h3>Evaluation</h3><div class="tw"><table><tr><th>Continuous assessment</th><th>Mid-term</th><th>End-term</th><th>Total</th></tr><tr><td>25</td><td>25</td><td>50</td><td>100</td></tr></table></div>';
+h+='<h3>Books</h3><div class="card"><b>Textbook:</b> Mark Lutz, <i>Learning Python</i>, O’Reilly Media (latest edition).<br><b>References:</b> Allen B. Downey, <i>Think Python</i> (free at <a href="https://greenteapress.com/wp/think-python-2e/" target="_blank" rel="noopener">greenteapress.com</a>); Charles R. Severance, <i>Python for Everybody</i> (free at <a href="https://www.py4e.com/" target="_blank" rel="noopener">py4e.com</a>).</div><p class="note">The syllabus PDF lists Reema Thareja’s name against a statistics title as textbook 1. That looks like a typo, so please confirm the correct book with the department.</p>';
+return h}
+function mod(m){
+var done=store('done-'+m.id);
+var h='<h2>'+m.n+': '+m.t+'</h2><ul class="meta"><li>'+m.h+' contact hours</li><li>'+m.th.length+' theory questions</li><li>'+m.pr.length+' practical tasks</li></ul>';
+h+='<h3>Topics</h3><div class="card"><ul class="topics">'+m.topics.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+h+='<h3>Detailed notes</h3><div class="notes">'+NOTES[m.id]+'</div><h3>YouTube videos</h3>'+yt(m.id);
+h+='<h3>Online resources</h3><div class="res">'+m.res.concat(COMMON.slice(0,2)).map(lnk).join('')+'</div>';
+h+='<h3>Theory assignment</h3><p class="lead">Answer in your own words with examples. Submit as a handwritten or typed file as your instructor directs.</p><ol class="q">'+m.th.map(function(q){return '<li>'+q[0]+'<em>'+q[1]+' marks</em></li>'}).join('')+'</ol>';
+h+='<h3>Practical assignment</h3><p class="lead">Write each program, run it, and save the code with a screenshot of the output. Tick tasks as you finish; ticks stay in this browser.</p><div class="bar" aria-hidden="true"><i id="pb"></i></div><div id="tasks">'+m.pr.map(function(p,i){return '<div class="task"><label><input type="checkbox" data-i="'+i+'"'+(done.indexOf(i)>-1?' checked':'')+'><div>'+p+'</div></label></div>'}).join('')+'</div><p id="pc" class="note"></p>';
+return h}
+function prog(m){
+var c=document.querySelectorAll('#tasks input'),n=0;c.forEach(function(x){if(x.checked)n++});
+$('#pb').style.width=(100*n/c.length)+'%';$('#pc').textContent=n+' of '+c.length+' practical tasks completed.'}
+function route(){
+var id=location.hash.slice(1)||'home',m=M.filter(function(x){return x.id===id})[0];
+$('#view').innerHTML=m?mod(m):home();
+document.title=(m?m.n+' · ':'')+'CSE1005 Python Programming';
+document.querySelectorAll('#links a').forEach(function(a){a.getAttribute('href')==='#'+(m?m.id:'home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(m){prog(m);$('#tasks').addEventListener('change',function(){var d=[];document.querySelectorAll('#tasks input').forEach(function(x){if(x.checked)d.push(+x.dataset.i)});store('done-'+m.id,d);prog(m)})}
+window.scrollTo(0,0)}
+$('#links').innerHTML='<a href="#home">Overview<small>Outcomes, evaluation, books</small></a>'+M.map(function(m){return '<a href="#'+m.id+'">'+m.n+'<small>'+m.t+'</small></a>'}).join('');
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
